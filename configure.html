@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configure VANTA R</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--stage:#070505;--bar:#2a2525;--card:#342c2c;--muted:#a89c9c;--accent:#c42a2a;--light:#f0ece9;--ltext:#342c2c;--lbar:#e4dfdc;--lcard:#f6f3f1;--lline:#dcd5d1}
+html,body{height:100%;overflow:hidden;background:var(--stage);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#app{position:fixed;inset:0;overflow:clip;opacity:0;transition:opacity .7s ease;touch-action:none}
+#app.ready{opacity:1}
+#loading{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:12px;letter-spacing:.3em;color:var(--muted)}
+#dark{position:absolute;inset:0;background:var(--stage);cursor:pointer}
+header{position:absolute;left:0;right:0;top:0;height:100px;display:flex;align-items:center;gap:28px;padding:0 42px 0 52px;z-index:20;cursor:default}
+.brand{width:150px;font-size:20px;font-weight:300;letter-spacing:.2em;white-space:nowrap}
+.brand a{color:inherit}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);flex:0 1 724px;height:44px;background:var(--bar)}
+.tabs i{position:absolute;top:0;left:0;height:100%;width:calc(100%/6);background:var(--light);transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.tabs button{position:relative;font-size:11px;color:#e8e2e0;transition:color .45s}
+.tabs button.on{color:#1c1717}
+.tabs button:disabled{cursor:default;opacity:.45}
+.price{margin-left:auto;font-size:24px;font-weight:300;letter-spacing:-.01em;white-space:nowrap}
+.next{display:flex;align-items:center;gap:10px;height:44px;padding:0 30px;border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}
+.next:hover{opacity:.55}
+
+#world{position:absolute;inset:0;transform-origin:0 0}
+.layer{position:absolute;inset:0;isolation:isolate;visibility:hidden}
+.carbox{position:absolute}
+.layer .carbox img{width:100%;height:100%;display:block;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 24%,#000 82%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 24%,#000 82%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+#rimbox{z-index:5}
+.slot{position:absolute}
+.dip{position:absolute;inset:2%;border-radius:50%;background:#050404;opacity:0}
+.rs{position:absolute;inset:0;opacity:0}
+.rs img{position:absolute;inset:0;width:100%;height:100%}
+
+#ticker{position:absolute;left:0;right:0;height:110px;z-index:5}
+#track{position:absolute;left:0;top:0}
+.tk{position:absolute;top:0;width:200px;margin-left:-100px;text-align:center}
+.tk small{display:block;font-size:16px;font-weight:300;color:var(--muted)}
+.tk b{display:block;font-size:22px;font-weight:400;color:var(--muted)}
+.tk.on b{color:#fff}
+.tk i{display:block;width:24px;height:24px;border-radius:50%;margin:14px auto 0}
+.tk:not(:last-child)::after{content:"";position:absolute;right:-21px;top:10px;width:1px;height:58px;background:#2a2424}
+#arrow{position:absolute;left:0;top:0;width:28px;height:28px;z-index:25;pointer-events:none;color:#e4532a}
+
+#wheelCards{position:absolute;right:40px;display:flex;flex-direction:column;gap:14px;z-index:6;pointer-events:none}
+.card{background:var(--card);text-align:left;opacity:0;transition:background .4s ease-out,color .4s ease-out,filter .2s}
+.card:hover{filter:brightness(.9)}
+.card.on{background:var(--light);color:var(--accent)}
+.wc{width:365px;height:137px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wc div{font-size:17px}
+.wc em{font-style:normal;font-weight:300;color:var(--muted);margin-right:8px}
+.wc.on em{color:var(--accent)}
+.wc small{display:block;margin:6px 0 0 30px;font-size:13px;font-weight:300;color:var(--muted)}
+.card.on small{color:#b8aca8}
+.wc img{width:96px;height:96px}
+
+#interior{position:absolute;inset:0;z-index:4;background:#0b0a0a;clip-path:circle(0px at 50% 50%)}
+#frame,.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+#matCards{position:absolute;right:56px;bottom:28px;display:flex;gap:20px;z-index:6;pointer-events:none}
+.mc{flex:0 0 210px;width:210px;height:160px;padding:18px 20px;font-size:14px;line-height:1.3;transition-duration:.35s}
+.sw{display:flex;height:70px;margin-top:16px}
+.sw span{flex:1;background-size:200%;background-position:0 0}
+.sw span+span{background-size:320%;background-position:100% 60%;filter:brightness(.75)}
+
+/* Power & Aero info panels */
+#infoPanels{position:absolute;inset:0;z-index:7;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.info-panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:120px 48px 80px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:none;background:rgba(7,5,5,.72);backdrop-filter:blur(8px)}
+.info-panel.on{opacity:1;visibility:visible;pointer-events:auto}
+.info-inner{max-width:720px;width:100%;background:var(--card);border:1px solid #3a3232;padding:40px 44px}
+.info-inner h2{font-size:28px;font-weight:300;margin-bottom:8px;letter-spacing:-.01em}
+.info-inner .sub{font-size:13px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.info-item label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.info-item p{font-size:18px;font-weight:400}
+.info-item small{display:block;font-size:12px;color:var(--muted);font-weight:300;margin-top:4px}
+.info-close{position:absolute;top:28px;right:28px;width:40px;height:40px;border:1px solid #4a4242;display:grid;place-items:center;font-size:18px;color:var(--muted);transition:color .2s,border-color .2s}
+.info-close:hover{color:#fff;border-color:#fff}
+
+#light{position:absolute;inset:0;z-index:30;background:var(--light);color:var(--ltext);clip-path:inset(0 0 0 100%);overflow:hidden}
+#light .tabs{background:var(--lbar)}
+#light .tabs button{color:#6e6461}
+#light .tabs i{background:#121010}
+#light .tabs button.on{color:#fff}
+#light .next{background:var(--accent);color:#fff}
+#topbox,#specs{position:absolute}
+#topbox img{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
+#specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spec{position:relative;border:1px solid var(--lline);background:var(--lcard);padding:20px 20px 18px;min-height:100px;font-size:16px}
+.spec label{display:block;margin-bottom:14px;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8c827f}
+.spec small{font-size:12px;font-weight:300;color:#a89e9b}
+.spec.wide{grid-column:1/-1}
+.fade{position:absolute;right:18px;top:50%;translate:0 -50%}
+#sDot{width:22px;height:22px;border-radius:50%}
+#sThumb{width:66px;height:66px}
+#sSwatch{width:70px;height:50px;margin:0}
+
+@media(max-width:1100px){
+  header{height:auto;flex-wrap:wrap;gap:14px 20px;padding:22px 28px 0}
+  .brand{flex:1;width:auto}
+  .price{font-size:20px;margin:0}
+  .next{height:40px;padding:0 20px}
+  .tabs{order:5;flex:1 0 100%;height:40px}
+  #wheelCards{left:28px;right:28px;bottom:28px;flex-direction:row}
+  .wc{flex:1;width:auto;min-width:0;height:auto;padding:14px;flex-direction:column-reverse;align-items:flex-start}
+  .wc img{width:72px;height:72px}
+  #matCards{left:28px;right:28px;bottom:24px;overflow-x:auto;gap:14px}
+  #matCards.live{pointer-events:auto;touch-action:pan-x}
+  .mc{flex-basis:190px;width:190px;height:150px}
+  #light{overflow-y:auto;touch-action:pan-y}
+  .info-inner{padding:28px}
+  .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header{padding:16px 16px 0;gap:12px}
+  .brand{font-size:16px}
+  .price{font-size:17px}
+  .next{height:36px;padding:0 14px;font-size:11px}
+  .tabs{height:36px}
+  .tabs button{font-size:10px}
+  #arrow{display:none}
+  .tk{width:130px;margin-left:-65px}
+  .tk small{font-size:13px}
+  .tk b{font-size:18px}
+  .tk i{width:20px;height:20px}
+  .tk:not(:last-child)::after{right:-1px}
+  #wheelCards{left:16px;right:16px;bottom:18px;gap:8px}
+  .wc{padding:10px}
+  .wc div{font-size:13px}
+  .wc img{width:58px;height:58px}
+  .wc small{font-size:10px;margin-left:0}
+  #matCards{left:16px;right:16px;bottom:18px;gap:10px}
+  .mc{flex-basis:150px;width:150px;height:130px;font-size:12px;padding:14px}
+  .sw{height:54px;margin-top:12px}
+  #specs{gap:10px}
+  .spec{padding:14px;min-height:86px;font-size:14px}
+  #sThumb{width:50px;height:50px}
+  .fade{right:10px}
+  .info-panel{padding:100px 16px 60px}
+}
+</style>
+</head>
+<body>
+<div id="loading">LOADING VANTA R</div>
+<div id="app">
+  <div id="dark">
+    <header class="dark"></header>
+    <div id="world"><div id="layers"></div><div id="rimbox" class="carbox"></div></div>
+    <div id="ticker"><div id="track"></div></div>
+    <div id="wheelCards"></div>
+    <div id="interior"><div id="frame"></div></div>
+    <div id="matCards"></div>
+    <svg id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+    <div id="infoPanels">
+      <div class="info-panel" id="panelPower" data-panel="power">
+        <button class="info-close" data-close aria-label="Close">×</button>
+        <div class="info-inner" style="max-width:780px">
+          <h2>Powertrain</h2>
+          <p class="sub">Choose motor package · Battery 98 kWh</p>
+          <div id="motorOptions" style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px"></div>
+          <div class="info-grid">
+            <div class="info-item"><label>Battery</label><p>98 kWh</p><small>Usable NMC · liquid cooled</small></div>
+            <div class="info-item"><label>Range</label><p>620 km</p><small>WLTP estimated</small></div>
+            <div class="info-item"><label>DC Charge</label><p>350 kW</p><small>10–80% ≈ 18 min</small></div>
+            <div class="info-item"><label>Drive</label><p>AWD</p><small>Torque vectoring</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-panel" id="panelAero" data-panel="aero">
+        <button class="info-close" data-close aria-label="Close">×</button>
+        <div class="info-inner" style="max-width:780px">
+          <h2>Glass & Aero</h2>
+          <p class="sub">Window tint · Active aerodynamics</p>
+          <div id="glassOptions" style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px"></div>
+          <div class="info-grid">
+            <div class="info-item"><label>Rear Wing</label><p>3 positions + deploy</p><small>Multi-element active</small></div>
+            <div class="info-item"><label>Downforce</label><p>420 kg</p><small>@ 250 km/h Track</small></div>
+            <div class="info-item"><label>Cd (Touring)</label><p>0.28</p><small>Wing retracted</small></div>
+            <div class="info-item"><label>Modes</label><p>Tour · Sport · Track</p><small>Auto + manual</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="light">
+    <header></header>
+    <div id="topbox"></div>
+    <div id="specs">
+      <div class="spec"><label>Powertrain</label><span id="sMotor">Track Handling Package · 1,020 hp</span></div>
+      <div class="spec"><label>Glass</label><span id="sGlass">Clear Glass (0%)</span></div>
+      <div class="spec"><label>Colour</label><span id="sColour"></span><span class="fade" id="sDot"></span></div>
+      <div class="spec"><label>Wheels</label><span id="sWheel"></span><img class="fade" id="sThumb" alt=""></div>
+      <div class="spec wide"><label>Interior</label><span id="sMat"></span><div class="fade sw" id="sSwatch"><span></span><span></span></div></div>
+      <div class="spec wide" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div><label>Total</label><span id="sPrice" style="font-size:22px;font-weight:400">$ 189,000</span></div>
+        <button class="next" data-back-site style="background:var(--accent);color:#fff;border:0;height:44px;padding:0 24px">Back to Site →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261205_";
+const img = (file, w) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CDN + file + ".png")}&w=${w}&q=85`;
+const FILES = {
+  side:["062437_2a8444f8-f6f6-4207-8a98-89a8abfe8f20","062536_f2ef62ae-678c-4bbe-8709-72a2b92d65c3","062537_5960ed82-0103-42e9-b21f-70447b19c036","062538_dc38f3f7-adb0-4614-844f-1db89777eb04"],
+  top:["062439_5628c6a1-be6d-4042-9ca3-4f1740da7b18","062540_a7c18593-44fc-4826-bdd9-86bdebb7ad04","062541_875bfe39-024f-403d-82c6-c86fe4100f11","062543_baee512f-6629-4405-a392-60c2748f8b08"],
+  inside:["062440_a0501d36-5f4e-4989-a442-0e135e3a190c","062544_3b1ec3d5-5f77-4a44-b066-60c164b2b966","062546_1bcd073a-21dc-4136-8987-3b376b5aa645","062625_5d775aee-fd95-44ed-9bb3-0bcf480e6b33","062627_143b26f2-346a-4e17-8b67-9cfb8f01bcd0"],
+  sheet:"062442_a369c22f-07bd-424c-9224-afc99d191f94"
+};
+const PAINTS = [["Crimson","#b3171d","#1a0809"],["Ember","#5a2a1e","#1c0e08"],["Carbon","#3a3838","#111214"],["Bone","#b2aba3","#27231f"]];
+const WHEELS = ["Aero Spoke","Track Mesh","Turbine"];
+const MATS = [["Carbon Fibre","Racing Buckets"],["Leather","Sport Seats"],["Alcantara","Track Package"],["Nappa Leather","Luxury Seats"],["Leather + Alcantara","Performance Trim"]];
+const MOTORS = [
+  { name:"Standard Dual Motor", power:"980 hp", torque:"1,180 Nm", price:0 },
+  { name:"Track Handling Package", power:"1,020 hp", torque:"1,280 Nm", price:8500 },
+  { name:"Black Edition Power", power:"1,080 hp", torque:"1,350 Nm", price:18500 }
+];
+const GLASS = [
+  { name:"Clear Glass", tint:"0%", price:0 },
+  { name:"Light Tint", tint:"20%", price:1200 },
+  { name:"Dark Tint", tint:"50%", price:2200 },
+  { name:"Privacy Black", tint:"70%", price:3200 }
+];
+const HUBS = [903, 2920];
+const FRONT = 1;
+const SHEET_HUBS = [[477,545],[1343,535],[2200,525]];
+const STORAGE_KEY = "vantaR_build";
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, cls, html="") => { const n = document.createElement(tag); if(cls) n.className = cls; n.innerHTML = html; return n; };
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b,v));
+const lerp = (a,b,t) => a + (b-a)*t;
+
+const linear = t => t;
+const outCubic = t => 1-(1-t)**3;
+const inOutCubic = t => t<.5 ? 4*t*t*t : 1-(-2*t+2)**3/2;
+const inOutQuart = t => t<.5 ? 8*t**4 : 1-(-2*t+2)**4/2;
+function bezier(x1,y1,x2,y2){
+  const f = (t,a,b) => 3*(1-t)**2*t*a + 3*(1-t)*t*t*b + t**3;
+  return x => { let lo=0, hi=1; for(let i=0;i<24;i++){ const m=(lo+hi)/2; f(m,x1,x2)<x ? lo=m : hi=m; } return f((lo+hi)/2,y1,y2); };
+}
+const tickerEase = bezier(.6,0,.2,1);
+const WIPE = [[0,0],[.03,.03],[.086,.26],[.157,.53],[.229,.68],[.3,.77],[.371,.85],[.443,.895],[.57,.945],[.72,.975],[1,1]];
+function table(points, t, log){
+  if(t <= points[0][0]) return points[0][1];
+  for(let i=1;i<points.length;i++){
+    const [a,va] = points[i-1], [b,vb] = points[i];
+    if(t <= b){ const f=(t-a)/(b-a); return log ? Math.exp(lerp(Math.log(va),Math.log(vb),f)) : lerp(va,vb,f); }
+  }
+  return points[points.length-1][1];
+}
+const wipeEase = t => table(WIPE,t);
+function tween(seconds, fn, {delay=0, ease=linear}={}){
+  return new Promise(done => {
+    const start = performance.now() + delay*1000;
+    (function frame(now){
+      if(now < start) return requestAnimationFrame(frame);
+      const p = clamp((now-start)/(seconds*1000));
+      fn(ease(p), p);
+      p<1 ? requestAnimationFrame(frame) : done();
+    })(performance.now());
+  });
+}
+const wait = s => tween(s, ()=>{});
+
+function load(url){
+  return new Promise((ok,fail) => {
+    const i = new Image(); i.crossOrigin = "anonymous";
+    i.onload = () => ok(i); i.onerror = () => fail(new Error(url));
+    i.src = url;
+  });
+}
+function canvas(w,h){ const c = document.createElement("canvas"); c.width=w; c.height=h; return [c, c.getContext("2d",{willReadFrequently:true})]; }
+const blobURL = (c,type,q) => new Promise(ok => c.toBlob(b => ok(URL.createObjectURL(b)), type, q));
+
+async function levelled(image){
+  const [c,x] = canvas(image.naturalWidth, image.naturalHeight);
+  x.drawImage(image,0,0);
+  const data = x.getImageData(0,0,c.width,c.height), d = data.data;
+  const lut = Uint8ClampedArray.from({length:256}, (_,v) => Math.round((v-10)*255/245));
+  for(let i=0;i<d.length;i+=4){ d[i]=lut[d[i]]; d[i+1]=lut[d[i+1]]; d[i+2]=lut[d[i+2]]; }
+  x.putImageData(data,0,0);
+  return blobURL(c,"image/jpeg",.92);
+}
+function crop(image, hub, size, out=size){
+  const k = image.naturalWidth/2688, [c,x] = canvas(out,out);
+  x.imageSmoothingQuality = "high";
+  x.drawImage(image, (hub[0]-size/2)*k, (hub[1]-size/2)*k, size*k, size*k, 0,0,out,out);
+  return [c,x];
+}
+async function wheelLayers(sheet, hub){
+  const S = 680, [rc,rx] = crop(sheet,hub,S), [cc,cx] = canvas(S,S);
+  const rim = rx.getImageData(0,0,S,S), d = rim.data, cal = cx.createImageData(S,S), red = new Float32Array(S*S);
+  for(let i=0;i<S*S;i++){ const p=i*4; red[i] = clamp((d[p]-1.5*Math.max(d[p+1],d[p+2])-25)/40); }
+  const grown = new Float32Array(S*S);
+  for(let y=0;y<S;y++) for(let x=0;x<S;x++){
+    const v = red[y*S+x]; if(!v) continue;
+    for(let dy=-3;dy<=3;dy++) for(let dx=-3;dx<=3;dx++){
+      const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=S||ny>=S) continue;
+      const w = v*(1-.12*Math.max(Math.abs(dx),Math.abs(dy))), j=ny*S+nx;
+      if(w>grown[j]) grown[j]=w;
+    }
+  }
+  const DISC = [34,33,34];
+  for(let y=0;y<S;y++) for(let x=0;x<S;x++){
+    const i=y*S+x, p=i*4, a=clamp((330-Math.hypot(x-S/2,y-S/2))/6), g=grown[i];
+    cal.data[p]=d[p]; cal.data[p+1]=d[p+1]; cal.data[p+2]=d[p+2]; cal.data[p+3]=255*a*g;
+    for(let c=0;c<3;c++) d[p+c] = lerp(d[p+c],DISC[c],g);
+    d[p+3] = 255*a;
+  }
+  rx.putImageData(rim,0,0); cx.putImageData(cal,0,0);
+  return Promise.all([blobURL(rc,"image/webp",.9), blobURL(cc,"image/webp",.9)]);
+}
+async function thumbnail(sheet, hub){
+  const [big,bx] = crop(sheet,hub,780);
+  const data = bx.getImageData(0,0,780,780);
+  for(let y=0;y<780;y++) for(let x=0;x<780;x++) data.data[(y*780+x)*4+3] = 255*clamp((382-Math.hypot(x-390,y-390))/4);
+  bx.putImageData(data,0,0);
+  const [c,x] = canvas(300,300); x.imageSmoothingQuality="high"; x.drawImage(big,0,0,300,300);
+  return blobURL(c,"image/webp",.92);
+}
+function swatch(image){
+  const k = image.naturalWidth/2688, [c,x] = canvas(240,240);
+  x.drawImage(image,380*k,560*k,700*k,700*k,0,0,240,240);
+  return blobURL(c,"image/webp",.9);
+}
+
+const state = { step:0, paint:0, wheel:0, mat:0, motor:1, glass:0, framing:0, info:null };
+
+function saveBuild(){
+  const build = {
+    paint: state.paint,
+    wheel: state.wheel,
+    mat: state.mat,
+    motor: state.motor,
+    glass: state.glass,
+    paintName: PAINTS[state.paint][0],
+    paintColor: PAINTS[state.paint][1],
+    wheelName: WHEELS[state.wheel],
+    matName: MATS[state.mat].join(" "),
+    motorName: MOTORS[state.motor].name,
+    motorPower: MOTORS[state.motor].power,
+    glassName: GLASS[state.glass].name,
+    price: 189000 + MOTORS[state.motor].price + GLASS[state.glass].price,
+    sideImg: assets ? assets.sides[state.paint] : null,
+    topImg: img(FILES.top[state.paint], 2000),
+    savedAt: Date.now()
+  };
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(build)); } catch(e){}
+  return build;
+}
+function loadBuild(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const b = JSON.parse(raw);
+    if(typeof b.paint==="number") state.paint = clamp(b.paint,0,3);
+    if(typeof b.wheel==="number") state.wheel = clamp(b.wheel,0,2);
+    if(typeof b.mat==="number") state.mat = clamp(b.mat,0,4);
+    if(typeof b.motor==="number") state.motor = clamp(b.motor,0,2);
+    if(typeof b.glass==="number") state.glass = clamp(b.glass,0,3);
+    return b;
+  } catch(e){ return null; }
+}
+const cam = { zoom:0, push:0 };
+let ticker = 0, ghost = 1, G = {}, spinId = 0, assets;
+
+function layout(){
+  const vw = innerWidth, vh = innerHeight, mob = vw<=600, tab = vw<=1100;
+  const hdr = $("header.dark").getBoundingClientRect().bottom;
+  const avail = (mob?.36:tab?.34:.42)*vh;
+  const carW = Math.min((mob?.94:tab?.8:.55)*vw, avail*3296/961), k = carW/3296;
+  const cy = mob ? hdr+.38*(vh-hdr) : tab ? hdr+.43*(vh-hdr) : .46*vh;
+  const left = vw/2-1878*k, top = cy-1104*k, oy = top+1601*k;
+  const hubX = left+HUBS[FRONT]*k;
+  const ox = (2.23*hubX - (tab?.5:.36)*vw)/1.23;
+  G = { vw,vh,mob,tab,hdr,k,left,top,cy,oy,ox };
+
+  $$(".carbox").forEach(b => Object.assign(b.style,{left:left+"px",top:top+"px",width:3840*k+"px",height:2160*k+"px"}));
+  const ty = tab ? oy+(mob?60:70) : vh*.57+Math.max(0,oy-.57*vh)+40;
+  $("#ticker").style.top = Math.min(ty, vh-(mob?110:130))+"px";
+  $("#wheelCards").style.top = tab ? "auto" : Math.max(hdr+20, .5*vh-176)+"px";
+
+  const lw = mob ? .86*vw : tab ? Math.min(.7*vw, vh-hdr) : .41*vw;
+  const ccx = tab ? vw/2 : .305*vw;
+  const ccy = tab ? hdr+(mob?.2:.24)*(vh-hdr)+10 : .56*vh;
+  const bw = lw/((2476-208)/2688), bh = bw*1131/2000;
+  Object.assign($("#topbox").style,{left:ccx-bw/2+"px",top:ccy-bh/2+"px",width:bw+"px",height:bh+"px"});
+  const specs = $("#specs");
+  if(tab){
+    const w = Math.min(640, vw-(mob?32:56));
+    Object.assign(specs.style,{width:w+"px",left:(vw-w)/2+"px",right:"auto",top:ccy+lw*.3+"px",translate:"none",paddingBottom:"28px"});
+  } else {
+    Object.assign(specs.style,{width:.37*vw+"px",left:"auto",right:.038*vw+"px",top:.56*vh+"px",translate:"0 -50%",paddingBottom:"0"});
+  }
+  camera(); placeTicker(); placePills();
+}
+const scale = () => 1+1.23*cam.zoom+cam.push;
+function camera(){ $("#world").style.transform = `translate(${G.ox}px,${G.oy}px) scale(${scale()}) translate(${-G.ox}px,${-G.oy}px)`; }
+function hubScreen(){
+  const s = scale(), x = G.left+HUBS[FRONT]*G.k, y = G.top+1333*G.k;
+  return { x:G.ox+(x-G.ox)*s, y:G.oy+(y-G.oy)*s, r:220*G.k*s };
+}
+function placeTicker(){
+  const gap = G.mob?130:242;
+  $("#track").style.transform = `translateX(${G.vw/2-ticker*gap}px)`;
+  $$(".tk").forEach((n,i) => {
+    const d = Math.min(1,Math.abs(i-ticker));
+    n.style.left = i*gap+"px"; n.style.opacity = lerp(1,.38,d); n.style.transform = `scale(${lerp(1,.86,d)})`;
+    n.classList.toggle("on", d<.5);
+  });
+}
+let pill = 2;
+function placePills(){
+  $$(".tabs i").forEach(i => i.style.transform = `translateX(${pill*100}%)`);
+  $$(".tabs button").forEach(b => b.classList.toggle("on", +b.dataset.tab===Math.round(pill)));
+}
+function movePill(step, delay=0){
+  const to = step+2; let from = null;
+  return tween(.6, p => { from ??= pill; pill = lerp(from,to,p); placePills(); }, {delay,ease:outCubic});
+}
+function mark(){
+  $$(".wc").forEach((c,i)=>c.classList.toggle("on",i===state.wheel));
+  $$(".mc").forEach((c,i)=>c.classList.toggle("on",i===state.mat));
+}
+function live(){
+  for(const [id,n] of [["#wheelCards",1],["#matCards",2]]){
+    const box = $(id); box.inert = state.step!==n; box.classList.toggle("live",state.step===n);
+    box.querySelectorAll(".card").forEach(c => c.style.pointerEvents = state.step===n?"auto":"none");
+  }
+  $("#ticker").style.pointerEvents = state.step===0?"auto":"none";
+  $("#light").inert = state.step!==3; $("#light").style.pointerEvents = state.step===3?"auto":"none";
+}
+
+function showInfo(which){
+  state.info = which;
+  $$(".info-panel").forEach(p => p.classList.toggle("on", p.dataset.panel===which));
+}
+function hideInfo(){
+  state.info = null;
+  $$(".info-panel").forEach(p => p.classList.remove("on"));
+}
+
+const stacks = i => $$(".slot").map(s => s.querySelectorAll(".rs")[i]);
+const rimsOf = i => stacks(i).map(s => s.querySelector(".rim"));
+const calsOf = i => stacks(i).map(s => s.querySelector(".cal"));
+const angle = [0,0,0];
+function setRim(i, deg, blur=0, bright=1){
+  angle[i] = deg;
+  rimsOf(i).forEach(r => { r.style.transform = `rotate(${deg}deg)`; r.style.filter = blur||bright!==1 ? `blur(${blur}px) brightness(${bright})` : "none"; });
+}
+function showWheel(i){
+  [0,1,2].forEach(j => stacks(j).forEach(s => s.style.opacity = j===i?1:0));
+  calsOf(i).forEach(c => c.style.filter = "none");
+}
+async function landingSpin(){
+  const id = ++spinId, w = state.wheel, from = angle[w];
+  await tween(3.2, (_,p) => {
+    if(id!==spinId) return;
+    const t = p*3.2;
+    setRim(w, from - (t<.3 ? 95*t*t/.6 : 14.25+95*(t-.3)-95*(t-.3)**2/5.8));
+  });
+}
+async function swapWheel(next){
+  const old = state.wheel, from = angle[old];
+  spinId++; state.wheel = next; mark();
+  const b = (220*G.k*scale()/322)/.55;
+  const out = tween(.22, (_,p) => {
+    const t = p*.22;
+    setRim(old, from-700*t*t, 3.2*b*p, lerp(1,.3,p));
+    stacks(old).forEach(s => s.style.opacity = 1-clamp((p-.6)/.4));
+  }, {delay:.12});
+  const dip = tween(.36, (_,p) => $$(".dip").forEach(d => d.style.opacity = .85*Math.sin(Math.PI*p)), {delay:.17});
+  const into = tween(.3, (_,p) => {
+    setRim(next, 210*(1-p), 3.2*b*(1-p), lerp(.3,1,p));
+    stacks(next).forEach(s => s.style.opacity = clamp(p/.25));
+    calsOf(next).forEach(c => c.style.filter = `brightness(${lerp(.3,1,p)})`);
+  }, {delay:.29});
+  await Promise.all([out,dip,into]);
+  showWheel(next); setRim(next,0);
+  saveBuild();
+}
+
+const fadeCards = (sel, on, delays, dur) => Promise.all($$(sel).map((c,i) => {
+  let from = null;
+  return tween(dur, p => { from ??= +c.style.opacity || 0; c.style.opacity = lerp(from,on?1:0,p); }, {delay:delays[i], ease:outCubic});
+}));
+const fadeTicker = (on, delay=0) => tween(.6, p => $("#ticker").style.opacity = on?p:1-p, {delay});
+function zoomTo(prop, to, dur, ease, delay=0){
+  let from = null;
+  return tween(dur, p => { from ??= cam[prop]; cam[prop] = lerp(from,to,p); camera(); }, {delay,ease});
+}
+async function toWheels(){
+  hideInfo();
+  state.step = 1; live(); showWheel(state.wheel);
+  wait(1.58).then(() => { if(state.step===1) landingSpin(); });
+  await Promise.all([movePill(1), fadeTicker(false), zoomTo("zoom",1,1.25,inOutQuart,.6), fadeCards(".wc",true,[.71,.81,.88],.5)]);
+}
+async function toColours(){
+  hideInfo();
+  state.step = 0; live(); spinId++;
+  await Promise.all([movePill(0), fadeCards(".wc",false,[.2,.13,0],.5), zoomTo("zoom",0,1.25,inOutQuart,.25)]);
+  await fadeTicker(true);
+}
+const DISC = [[0,9],[.07,14],[.15,19],[.22,25],[.28,29],[.37,38],[.43,62],[.52,110],[.58,200],[.65,330]];
+function disc(value, shrink=1){
+  const h = hubScreen(), r = Math.min(value/25*h.r, 1.2*Math.hypot(G.vw,G.vh))*shrink;
+  $("#interior").style.clipPath = `circle(${r}px at ${h.x}px ${h.y}px)`;
+  $("#frame").style.transformOrigin = `${h.x}px ${h.y}px`;
+  $("#frame").style.transform = `scale(${Math.max(1,330/value)**.45})`;
+}
+function frame(framing){
+  state.framing = framing;
+  const [s,origin] = [[1,"50% 50%"],[1.55,"28% 38%"],[1.45,"72% 62%"]][framing];
+  $$(".shot img").forEach(i => { i.style.transform = `scale(${s})`; i.style.transformOrigin = origin; });
+}
+function topShot(i){ $$(".shot").forEach((s,j) => { s.style.zIndex = j===i?2:1; s.style.visibility = j===i?"visible":"hidden"; s.style.clipPath = "none"; }); }
+async function toInterior(){
+  hideInfo();
+  state.step = 2; live(); spinId++; frame(0); topShot(state.mat);
+  const open = (async () => {
+    await tween(.65, (_,p) => disc(table(DISC,p*.65,true)), {delay:.42});
+    $("#interior").style.clipPath = "none";
+    await tween(.2, p => $("#frame").style.transform = `scale(${lerp(1.02,1,p)})`, {ease:outCubic});
+  })();
+  await Promise.all([fadeCards(".wc",false,[0,.13,.2],.5), movePill(2,.1), zoomTo("push",.22,1.3,outCubic), open,
+    fadeCards(".mc",true,[.5,.575,.65,.725,.8],.2)]);
+}
+async function leaveInterior(){
+  hideInfo();
+  state.step = 1; live();
+  const close = tween(.65, (_,p) => disc(table(DISC,(1-p)*.65,true), clamp((1-p)/.15)));
+  await Promise.all([fadeCards(".mc",false,[.3,.225,.15,.075,0],.2), movePill(1,.1), close,
+    zoomTo("push",0,1.1,inOutCubic,.3), fadeCards(".wc",true,[.71,.81,.88],.5)]);
+}
+async function changeMat(i){
+  state.mat = i; mark();
+  await wait(.13);
+  frame(state.framing===1 ? 2 : 1);
+  const shots = $$(".shot"), shot = shots[i];
+  shots.forEach(s => { if(+s.style.zIndex===2) s.style.zIndex = 1; else s.style.visibility = "hidden"; });
+  Object.assign(shot.style,{visibility:"visible",zIndex:3,clipPath:"circle(0px at 50% 50%)"});
+  const R = [[0,2.6],[.15,5],[.22,9],[.3,14],[.39,21],[.45,28],[.54,40],[.62,57],[.69,80],[.77,130],[.84,190],[.92,260],[.99,350]];
+  await tween(.99, (_,p) => shot.style.clipPath = `circle(${table(R,p*.99,true)/316*Math.hypot(G.vw,G.vh)/2}px at 50% 50%)`, {delay:.23});
+  topShot(i);
+  saveBuild();
+}
+async function changePaint(i){
+  const from = state.paint; state.paint = i;
+  const layers = $$(".layer"), next = layers[i];
+  const glide = tween(.62, p => { ticker = lerp(from,i,p); placeTicker(); }, {ease:tickerEase});
+  tween(.55, (_,p) => ghost = 1-.75*Math.sin(Math.PI*p), {delay:.05});
+  await wait(.1);
+  layers.forEach((l,j) => { l.style.visibility = j===from?"visible":"hidden"; l.style.zIndex = 1; });
+  const at = `at ${G.vw/2}px ${G.cy}px`, far = Math.hypot(G.vw/2, Math.max(G.cy,G.vh-G.cy));
+  Object.assign(next.style,{visibility:"visible",zIndex:2,clipPath:`circle(0px ${at})`});
+  await tween(.53, (_,p) => next.style.clipPath = `circle(${table([[0,15],[.25,64],[.53,316]],p*.53,true)/316*far}px ${at})`);
+  next.style.clipPath = "none"; layers[from].style.visibility = "hidden";
+  await glide;
+  saveBuild();
+}
+
+function summary(){
+  $("#sColour").textContent = PAINTS[state.paint][0];
+  $("#sDot").style.background = PAINTS[state.paint][1];
+  $("#sWheel").textContent = WHEELS[state.wheel];
+  $("#sThumb").src = assets.thumbs[state.wheel];
+  $("#sMat").textContent = MATS[state.mat].join(" ");
+  $$("#sSwatch span").forEach(s => s.style.backgroundImage = `url(${assets.swatches[state.mat]})`);
+  $$("#topbox img").forEach((t,i) => t.style.opacity = i===state.paint?1:0);
+  const sMotor = $("#sMotor"), sGlass = $("#sGlass"), sPrice = $("#sPrice");
+  if(sMotor) sMotor.textContent = MOTORS[state.motor].name + " · " + MOTORS[state.motor].power;
+  if(sGlass) sGlass.textContent = GLASS[state.glass].name + " (" + GLASS[state.glass].tint + ")";
+  const total = 189000 + MOTORS[state.motor].price + GLASS[state.glass].price;
+  if(sPrice) sPrice.textContent = "$ " + total.toLocaleString();
+  $$(".price").forEach(p => p.textContent = "$ " + total.toLocaleString());
+  saveBuild();
+}
+const slide = () => (G.tab?.16:.3125)*G.vw;
+async function toFinish(){
+  hideInfo();
+  summary(); spinId++; $("#light").scrollTop = 0;
+  const from = -slide();
+  $$("#light .fade").forEach(f => f.style.opacity = 0);
+  $("#topbox").style.translate = from+"px 0";
+  await Promise.all([
+    movePill(3,.05),
+    tween(1.4, p => $("#light").style.clipPath = `inset(0 0 0 ${100*(1-p)}%)`, {ease:wipeEase}),
+    tween(1.8, p => $("#topbox").style.translate = `${from*(1-p)}px 0`, {ease:outCubic}),
+    tween(.3, p => $$("#light .fade").forEach(f => f.style.opacity = p), {delay:.45}),
+    wait(1.8).then(() => { state.step = 3; live(); })
+  ]);
+}
+function instant(step){
+  hideInfo();
+  state.step = step; spinId++;
+  cam.zoom = step?1:0; cam.push = step===2?.22:0; camera();
+  $("#ticker").style.opacity = step===0?1:0;
+  $$(".wc").forEach(c => c.style.opacity = step===1?1:0);
+  $$(".mc").forEach(c => c.style.opacity = step===2?1:0);
+  showWheel(state.wheel); setRim(state.wheel,0);
+  frame(0); topShot(state.mat);
+  $("#frame").style.transform = "none";
+  $("#interior").style.clipPath = step===2 ? "none" : "circle(0px at 50% 50%)";
+  live();
+}
+async function backFromFinish(step){
+  instant(step);
+  const moving = ["#world","#ticker","#wheelCards","#interior","#matCards"].map($), from = slide();
+  await Promise.all([
+    movePill(step),
+    tween(1.4, p => $("#light").style.clipPath = `inset(0 ${100*p}% 0 0)`, {ease:wipeEase}),
+    tween(1.8, p => moving.forEach(m => m.style.translate = `${from*(1-p)}px 0`), {ease:outCubic})
+  ]);
+  $("#light").style.clipPath = "inset(0 0 0 100%)";
+}
+async function goTo(target){
+  if(target===state.step) return;
+  if(state.step===3) return backFromFinish(target);
+  if(target===3) return toFinish();
+  while(state.step<target) await (state.step===0 ? toWheels() : toInterior());
+  while(state.step>target) await (state.step===2 ? leaveInterior() : toColours());
+}
+
+let busy = false, pending = null;
+async function request(job){
+  if(busy){ pending = job; return; }
+  busy = true;
+  try { await job(); } finally {
+    busy = false;
+    const next = pending; pending = null;
+    if(next) request(next);
+  }
+}
+const requestStep = n => request(() => goTo(n));
+const requestPaint = i => request(async () => { if(state.step===0 && i>=0 && i<4 && i!==state.paint) await changePaint(i); });
+const requestWheel = i => request(async () => { if(state.step===1 && i!==state.wheel) await swapWheel(i); });
+const requestMat = i => request(async () => { if(state.step===2 && i!==state.mat) await changeMat(i); });
+const requestScroll = dir => request(async () => {
+  const list = [["paint",4,changePaint],["wheel",3,swapWheel],["mat",5,changeMat]][state.step];
+  if(!list) return;
+  const [key,n,change] = list, i = clamp(state[key]+dir,0,n-1);
+  if(i!==state[key]) await change(i);
+});
+
+function renderOptionLists(){
+  const mBox = $("#motorOptions");
+  if(mBox){
+    mBox.innerHTML = MOTORS.map((m,i) => {
+      const on = i===state.motor;
+      const extra = m.price ? `+$${m.price.toLocaleString()}` : "Included";
+      return `<button data-motor="${i}" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border:1px solid ${on?'#c42a2a':'#4a4242'};background:${on?'rgba(196,42,42,.12)':'transparent'};text-align:left;border-radius:2px">
+        <span><b style="font-weight:500">${m.name}</b><br><small style="color:var(--muted)">${m.power} · ${m.torque}</small></span>
+        <span style="font-size:13px;color:${on?'#c42a2a':'var(--muted)'}">${extra}</span>
+      </button>`;
+    }).join("");
+  }
+  const gBox = $("#glassOptions");
+  if(gBox){
+    gBox.innerHTML = GLASS.map((g,i) => {
+      const on = i===state.glass;
+      const extra = g.price ? `+$${g.price.toLocaleString()}` : "Included";
+      return `<button data-glass="${i}" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border:1px solid ${on?'#c42a2a':'#4a4242'};background:${on?'rgba(196,42,42,.12)':'transparent'};text-align:left;border-radius:2px">
+        <span><b style="font-weight:500">${g.name}</b><br><small style="color:var(--muted)">Tint ${g.tint}</small></span>
+        <span style="font-size:13px;color:${on?'#c42a2a':'var(--muted)'}">${extra}</span>
+      </button>`;
+    }).join("");
+  }
+  const total = 189000 + MOTORS[state.motor].price + GLASS[state.glass].price;
+  $$(".price").forEach(p => p.textContent = "$ " + total.toLocaleString());
+}
+
+function events(){
+  $("#app").addEventListener("click", e => {
+    const close = e.target.closest("[data-close]");
+    if(close){ hideInfo(); return; }
+    const back = e.target.closest("[data-back-site]");
+    if(back){
+      saveBuild();
+      window.location.href = "index.html#mybuild";
+      return;
+    }
+    const b = e.target.closest("button");
+    if(b){
+      const d = b.dataset;
+      if(d.tab!==undefined){
+        const tab = +d.tab;
+        if(tab === 0){ showInfo("power"); renderOptionLists(); return; }
+        if(tab === 1){ showInfo("aero"); renderOptionLists(); return; }
+        hideInfo();
+        requestStep(tab-2);
+      }
+      else if(d.next!==undefined) {
+        if(state.step<3) requestStep(state.step+1);
+        else { saveBuild(); window.location.href = "index.html#mybuild"; }
+      }
+      else if(d.motor!==undefined){
+        state.motor = +d.motor;
+        renderOptionLists();
+        saveBuild();
+      }
+      else if(d.glass!==undefined){
+        state.glass = +d.glass;
+        renderOptionLists();
+        saveBuild();
+      }
+      else if(d.paint!==undefined) requestPaint(+d.paint);
+      else if(d.wheel!==undefined) requestWheel(+d.wheel);
+      else if(d.mat!==undefined) requestMat(+d.mat);
+    } else if(state.step===0 && e.target.closest("#dark") && !e.target.closest("header,#ticker,.info-panel")){
+      if(state.info) hideInfo();
+      else requestScroll(e.clientX<G.vw/2 ? -1 : 1);
+    }
+  });
+  let lastEvent=0, lastSize=0, lastDir=0, began=0, lastStep=0, timer=0;
+  function gesture(dir){
+    if(state.info) return;
+    clearTimeout(timer);
+    const rest = 1100-(performance.now()-lastStep);
+    const run = () => { lastStep = performance.now(); requestScroll(dir); };
+    rest>0 ? timer = setTimeout(run,rest) : run();
+  }
+  addEventListener("wheel", e => {
+    if(state.step===3 || state.info) return;
+    e.preventDefault();
+    const now = performance.now(), delta = e.deltaY||e.deltaX, size = Math.abs(delta), dir = Math.sign(delta);
+    if(!dir) return;
+    const fresh = now-lastEvent>180 || dir!==lastDir || (size>=12 && size>lastSize*1.6 && now-began>=250);
+    lastEvent = now; lastSize = size; lastDir = dir;
+    if(fresh){ began = now; gesture(dir); }
+  }, {passive:false});
+  let touch = null;
+  addEventListener("touchstart", e => touch = state.step<3 && !state.info && !e.target.closest("#matCards") ? e.touches[0] : null, {passive:true});
+  addEventListener("touchend", e => {
+    if(!touch) return;
+    const dx = touch.clientX-e.changedTouches[0].clientX, dy = touch.clientY-e.changedTouches[0].clientY;
+    if(Math.abs(dy)>=50 && Math.abs(dy)>1.2*Math.abs(dx)) gesture(Math.sign(dy));
+  });
+  addEventListener("keydown", e => {
+    if(state.step===3) return;
+    if(e.key==="Escape" && state.info){ hideInfo(); return; }
+    if(state.info) return;
+    const k = e.key;
+    if(["ArrowDown","PageDown"," "].includes(k)){ e.preventDefault(); gesture(1); }
+    else if(["ArrowUp","PageUp"].includes(k)){ e.preventDefault(); gesture(-1); }
+    else if(state.step===0 && (k==="ArrowLeft"||k==="ArrowRight")) requestScroll(k==="ArrowRight"?1:-1);
+  });
+  const ptr = {x:innerWidth*.7, y:innerHeight*.6}, a = {x:ptr.x, y:ptr.y, rot:0, vis:0};
+  addEventListener("pointermove", e => { ptr.x=e.clientX; ptr.y=e.clientY; });
+  (function follow(){
+    a.x += (ptr.x+16-a.x)*.22; a.y += (ptr.y+14-a.y)*.22;
+    a.rot += ((ptr.x<G.vw/2?180:0)-a.rot)*.18;
+    a.vis += ((state.step===0 && !state.info?1:0)-a.vis)*.12;
+    $("#arrow").style.transform = `translate(${a.x}px,${a.y}px) rotate(${a.rot}deg)`;
+    $("#arrow").style.opacity = a.vis*ghost;
+    requestAnimationFrame(follow);
+  })();
+  addEventListener("resize", layout);
+}
+
+function headers(){
+  const tabs = ["Power","Aero","Colours","Wheels","Interior","Finish"].map((t,i) => `<button data-tab="${i}">${t}</button>`).join("");
+  $$("header").forEach((h,i) => h.innerHTML = `<div class="brand"><a href="index.html">VANTA R</a></div><nav class="tabs"><i></i>${tabs}</nav><div class="price">$ 189,000</div>
+    <button class="next" ${i?'data-back-site':'data-next'}>${i?"Back to Site":"Next step"} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>`);
+}
+async function build(){
+  const sheet = await load(img(FILES.sheet,2688));
+  const [sides, insides] = await Promise.all([
+    Promise.all(FILES.side.map(f => load(img(f,3840)).then(levelled))),
+    Promise.all(FILES.inside.map(f => load(img(f,2688))))
+  ]);
+  const wheels = [], thumbs = [];
+  for(const hub of SHEET_HUBS){ wheels.push(await wheelLayers(sheet,hub)); thumbs.push(await thumbnail(sheet,hub)); }
+  return { sides, wheels, thumbs, swatches: await Promise.all(insides.map(swatch)) };
+}
+function scene(){
+  PAINTS.forEach((p,i) => {
+    const l = el("div","layer",`<div class="carbox"><img src="${assets.sides[i]}" alt="VANTA R ${p[0]}"></div>`);
+    l.style.background = p[2]; l.style.visibility = i?"hidden":"visible";
+    $("#layers").append(l);
+    const tk = el("button","tk",`<small>0${i+1}</small><b>${p[0]}</b><i style="background:${p[1]}"></i>`);
+    tk.dataset.paint = i; $("#track").append(tk);
+    const top = el("img"); top.src = img(FILES.top[i],2000); top.alt = ""; $("#topbox").append(top);
+  });
+  const d = 2*220*340/322;
+  HUBS.forEach(hx => {
+    const slot = el("div","slot",`<div class="dip"></div>` + assets.wheels.map(([r,c]) => `<div class="rs"><img class="rim" src="${r}" alt=""><img class="cal" src="${c}" alt=""></div>`).join(""));
+    Object.assign(slot.style,{left:(hx-d/2)/38.4+"%",top:(1333-d/2)/21.6+"%",width:d/38.4+"%",height:d/21.6+"%"});
+    $("#rimbox").append(slot);
+  });
+  WHEELS.forEach((w,i) => {
+    const c = el("button","card wc",`<div><em>0${i+1}</em>${w}<small>Forged Aluminium</small></div><img src="${assets.thumbs[i]}" alt="">`);
+    c.dataset.wheel = i; $("#wheelCards").append(c);
+  });
+  MATS.forEach(([a,b],i) => {
+    const bg = `style="background-image:url(${assets.swatches[i]})"`;
+    const c = el("button","card mc",`0${i+1} ${a}<br>${b}<div class="sw"><span ${bg}></span><span ${bg}></span></div>`);
+    c.dataset.mat = i; $("#matCards").append(c);
+    $("#frame").append(el("div","shot",`<img src="${img(FILES.inside[i],2688)}" alt="${a} ${b}">`));
+  });
+}
+(async function start(){
+  headers();
+  loadBuild();
+  try {
+    assets = await build();
+    scene();
+    await Promise.all([document.fonts.ready, ...$$("#app img[src]").map(i => i.decode())]);
+  } catch(error) {
+    console.error(error);
+    $("#loading").textContent = "Images failed to load. Check connection and refresh.";
+    return;
+  }
+  // Apply saved paint layer visibility
+  $$(".layer").forEach((l,i) => {
+    l.style.visibility = i===state.paint ? "visible" : "hidden";
+  });
+  ticker = state.paint;
+  mark(); instant(0); layout(); events();
+  renderOptionLists();
+  const total = 189000 + MOTORS[state.motor].price + GLASS[state.glass].price;
+  $$(".price").forEach(p => p.textContent = "$ " + total.toLocaleString());
+  $("#app").classList.add("ready");
+  setTimeout(() => $("#loading").remove(), 700);
+})();
+</script>
+</body>
+</html>

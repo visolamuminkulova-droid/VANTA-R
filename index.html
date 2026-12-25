@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VANTA R — Track-Born Electric Hypercar</title>
+  <meta name="description" content="VANTA R: 1020 hp dual-motor electric hypercar. 620 km range. Track Handling Package. From $189,000.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-brand">VANTA R</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">VANTA R</a>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="technology.html">Technology</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#mybuild" id="navMyBuild" style="display:none">My Build</a>
+      <a href="configure.html" class="nav-cta">Configure</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062437_2a8444f8-f6f6-4207-8a98-89a8abfe8f20.png&w=1920&q=85" alt="VANTA R Crimson side profile" class="hero-img">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Electric Hypercar</p>
+        <h1>Born on the circuit.<br>Refined for the road.</h1>
+        <p class="hero-sub">1020 hp · 620 km range · 0–100 km/h in 2.1 s</p>
+        <div class="hero-actions">
+          <a href="configure.html" class="btn btn-primary">Configure Yours</a>
+          <a href="#performance" class="btn btn-ghost">Explore Specs</a>
+        </div>
+      </div>
+      
+      <div class="hero-chips">
+        <div class="chip"><strong>1,020</strong><span>hp peak</span></div>
+        <div class="chip"><strong>2.1 s</strong><span>0–100 km/h</span></div>
+        <div class="chip"><strong>620 km</strong><span>range est.</span></div>
+      </div>
+
+      <div class="scroll-hint">Scroll</div>
+    </section>
+
+    <!-- MY BUILD (shown when user has configured) -->
+    <section id="mybuild" class="section mybuild dark" style="display:none">
+      <div class="container">
+        <div class="section-head light">
+          <p class="eyebrow">Your Configuration</p>
+          <h2>My VANTA R</h2>
+          <p class="lead">The car you built in the configurator. Edit anytime or continue exploring the site.</p>
+        </div>
+        <div class="mybuild-layout">
+          <div class="mybuild-visual">
+            <img id="myBuildImg" src="" alt="Your VANTA R" loading="lazy">
+          </div>
+          <div class="mybuild-specs">
+            <div class="mybuild-row"><span>Colour</span><strong id="mbColour">—</strong></div>
+            <div class="mybuild-row"><span>Wheels</span><strong id="mbWheel">—</strong></div>
+            <div class="mybuild-row"><span>Interior</span><strong id="mbMat">—</strong></div>
+            <div class="mybuild-row"><span>Powertrain</span><strong id="mbMotor">—</strong></div>
+            <div class="mybuild-row"><span>Glass</span><strong id="mbGlass">—</strong></div>
+            <div class="mybuild-row total"><span>Total</span><strong id="mbPrice">—</strong></div>
+            <div class="mybuild-actions">
+              <a href="configure.html" class="btn btn-primary">Edit Build</a>
+              <a href="#performance" class="btn btn-ghost">Explore Specs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL INTRO -->
+    <section id="model" class="section model">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The Model</p>
+          <h2>VANTA R</h2>
+          <p class="lead">A dual-motor, all-wheel-drive electric hypercar engineered for the track and calibrated for the street. Carbon-intensive structure, active aero, and a battery architecture that prioritises sustained power delivery over peak marketing numbers.</p>
+        </div>
+        <div class="model-grid">
+          <div class="model-card">
+            <span class="num">01</span>
+            <h3>Dual Motor AWD</h3>
+            <p>Front and rear permanent-magnet motors deliver 1020 hp combined peak and 1,280 Nm. Instant torque vectoring keeps the car neutral at the limit.</p>
+          </div>
+          <div class="model-card">
+            <span class="num">02</span>
+            <h3>Track Handling Package</h3>
+            <p>+15 hp software unlock, −20 kg unsprung mass, stiffer anti-roll bars and track-focused dampers. Available as a factory option.</p>
+          </div>
+          <div class="model-card">
+            <span class="num">03</span>
+            <h3>Active Aero</h3>
+            <p>Deployable rear wing, multi-element front splitter and underbody vents that adjust automatically with speed and lateral load.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section id="performance" class="section performance dark">
+      <div class="container">
+        <div class="section-head light">
+          <p class="eyebrow">Powertrain</p>
+          <h2>Numbers that hold<br>under load</h2>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-value" data-count="1020">0</span>
+            <span class="stat-unit">hp</span>
+            <span class="stat-label">Peak Power</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="1280">0</span>
+            <span class="stat-unit">Nm</span>
+            <span class="stat-label">Peak Torque</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="2.1" data-decimals="1">0</span>
+            <span class="stat-unit">s</span>
+            <span class="stat-label">0–100 km/h</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="620">0</span>
+            <span class="stat-unit">km</span>
+            <span class="stat-label">WLTP Range (est.)</span>
+          </div>
+        </div>
+        <div class="perf-details">
+          <div class="perf-block">
+            <h3>Battery & Thermal</h3>
+            <ul>
+              <li>98 kWh usable NMC pack</li>
+              <li>Liquid-cooled cells & motors</li>
+              <li>350 kW DC peak charge</li>
+              <li>10–80% in ~18 minutes</li>
+            </ul>
+          </div>
+          <div class="perf-block">
+            <h3>Chassis</h3>
+            <ul>
+              <li>Carbon-aluminium hybrid structure</li>
+              <li>Double-wishbone front & rear</li>
+              <li>Adaptive dampers (3 modes)</li>
+              <li>Carbon-ceramic brakes (optional)</li>
+            </ul>
+          </div>
+          <div class="perf-block">
+            <h3>Dimensions</h3>
+            <ul>
+              <li>Length 4,620 mm</li>
+              <li>Width 1,980 mm</li>
+              <li>Height 1,210 mm</li>
+              <li>Wheelbase 2,720 mm</li>
+              <li>Curb weight from 1,680 kg</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AERO -->
+    <section id="aero" class="section aero">
+      <div class="container">
+        <div class="aero-layout">
+          <div class="aero-text">
+            <p class="eyebrow">Aerodynamics</p>
+            <h2>Downforce without the drama</h2>
+            <p>The VANTA R generates up to 420 kg of downforce at 250 km/h in Track mode while keeping Cd around 0.28 in Touring. The rear wing, front diffuser and side underbody channels are managed by a single controller that reads speed, steering angle and longitudinal acceleration.</p>
+            <ul class="aero-list">
+              <li><strong>Rear wing</strong> — multi-element, 3 positions + full deploy for high-speed stability</li>
+              <li><strong>Front splitter</strong> — active flaps that balance front axle load</li>
+              <li><strong>Underbody</strong> — full-length diffuser and venturi tunnels</li>
+              <li><strong>Brake cooling</strong> — dedicated ducts that open under hard use</li>
+            </ul>
+          </div>
+          <div class="aero-visual">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062439_5628c6a1-be6d-4042-9ca3-4f1740da7b18.png&w=1200&q=85" alt="VANTA R top view aero" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- FACTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Insights</p>
+          <h2>Numbers with context</h2>
+          <p class="lead">Not every figure is a marketing peak. These are the ones that matter when the session gets long.</p>
+        </div>
+        <div class="facts-grid">
+          <article class="fact-card reveal">
+            <div class="fact-num">01</div>
+            <h3>Power that lasts</h3>
+            <p>Thermal management is sized for repeated high-speed runs. The pack does not drop into a soft “protect” map after two hard laps — peak remains available when you need it.</p>
+          </article>
+          <article class="fact-card reveal reveal-delay-1">
+            <div class="fact-num">02</div>
+            <h3>Downforce on demand</h3>
+            <p>420 kg at 250 km/h in Track mode, yet Cd stays near 0.28 when the wing is stowed. One controller balances efficiency and grip without driver fuss.</p>
+          </article>
+          <article class="fact-card reveal reveal-delay-2">
+            <div class="fact-num">03</div>
+            <h3>Weight where it counts</h3>
+            <p>Carbon-aluminium hybrid structure and the Track Handling Package’s −20 kg unsprung reduction improve response without turning the cabin into a race shell.</p>
+          </article>
+          <article class="fact-card reveal reveal-delay-3">
+            <div class="fact-num">04</div>
+            <h3>Charge for the next stint</h3>
+            <p>350 kW DC peak means a 10–80% top-up in about 18 minutes — practical between sessions, not just a lab claim.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D FEATURE STRIP -->
+    <div class="feature-3d reveal">
+      <div class="feature-3d-visual">
+        <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062536_f2ef62ae-678c-4bbe-8709-72a2b92d65c3.png&w=1200&q=85" alt="VANTA R Ember" loading="lazy">
+      </div>
+      <div class="feature-3d-content">
+        <p class="eyebrow">Design language</p>
+        <h3>Surface tension</h3>
+        <p>Hard shoulder lines, a floating roof and a full-width light signature. Every panel is tuned in CFD before clay — the 3D form is the aero.</p>
+        <ul class="feature-list">
+          <li>Active rear wing integrated into the deck</li>
+          <li>Underbody venturi tunnels</li>
+          <li>Brake cooling ducts open under load</li>
+          <li>Four exterior colours, five interiors</li>
+        </ul>
+        <a href="technology.html" class="btn btn-ghost" style="margin-top:28px;align-self:flex-start">Technology deep dive</a>
+      </div>
+    </div>
+
+    <!-- DRIVERS / RACING -->
+    <section id="drivers" class="section drivers dark">
+      <div class="container">
+        <div class="section-head light">
+          <p class="eyebrow">Racing Programme</p>
+          <h2>Drivers who shaped the car</h2>
+          <p class="lead">Development partners and factory drivers who logged thousands of kilometres on circuit and road.</p>
+        </div>
+        <div class="drivers-grid">
+          <article class="driver-card">
+            <div class="driver-avatar">
+              <div class="avatar-placeholder">AK</div>
+            </div>
+            <h3>Alex Kovac</h3>
+            <p class="role">Lead Development Driver</p>
+            <p>Former GT3 champion. 4,200 km of validation on the Nürburgring Nordschleife and Spa. Focused on thermal consistency and brake feel under repeated high-speed stops.</p>
+          </article>
+          <article class="driver-card">
+            <div class="driver-avatar">
+              <div class="avatar-placeholder">MR</div>
+            </div>
+            <h3>Maya Reyes</h3>
+            <p class="role">Factory Driver & Simulator Lead</p>
+            <p>Sim-racing background, now full-time factory driver. Responsible for mapping torque-vectoring strategies and the Track Handling Package calibration.</p>
+          </article>
+          <article class="driver-card">
+            <div class="driver-avatar">
+              <div class="avatar-placeholder">TS</div>
+            </div>
+            <h3>Tomás Silva</h3>
+            <p class="role">Endurance Specialist</p>
+            <p>24-hour race experience. Validated battery thermal management and aero efficiency on long stints at Le Mans and Fuji.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Gallery</p>
+          <h2>Every angle considered</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gal-item large">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062437_2a8444f8-f6f6-4207-8a98-89a8abfe8f20.png&w=1400&q=85" alt="Crimson side" loading="lazy">
+            <figcaption>Crimson — side profile</figcaption>
+          </figure>
+          <figure class="gal-item">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062536_f2ef62ae-678c-4bbe-8709-72a2b92d65c3.png&w=900&q=85" alt="Ember" loading="lazy">
+            <figcaption>Ember</figcaption>
+          </figure>
+          <figure class="gal-item">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062537_5960ed82-0103-42e9-b21f-70447b19c036.png&w=900&q=85" alt="Carbon" loading="lazy">
+            <figcaption>Carbon</figcaption>
+          </figure>
+          <figure class="gal-item">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062538_dc38f3f7-adb0-4614-844f-1db89777eb04.png&w=900&q=85" alt="Bone" loading="lazy">
+            <figcaption>Bone</figcaption>
+          </figure>
+          <figure class="gal-item wide">
+            <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261205_062440_a0501d36-5f4e-4989-a442-0e135e3a190c.png&w=1400&q=85" alt="Interior Carbon Fibre" loading="lazy">
+            <figcaption>Carbon Fibre Racing Buckets</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section dark">
+      <div class="container center">
+        <h2>Build your VANTA R</h2>
+        <p class="lead">Choose colour, wheels, interior and Track Handling Package. From $189,000.</p>
+        <a href="configure.html" class="btn btn-primary btn-lg">Open Configurator</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">VANTA R</div>
+        <p class="footer-tag">Track-born electric hypercar.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="technology.html">Technology</a>
+        <a href="configure.html">Configure</a>
+      </div>
+      <div>
+        <h4>Programme</h4>
+        <a href="#drivers">Drivers</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>orders@vantar.example</p>
+        <p>+1 (800) VANTA-R</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 VANTA Motors. Conceptual vehicle. Images generated for demonstration.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
